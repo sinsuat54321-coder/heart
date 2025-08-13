@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart Message</title>
+<style>
+    body {
+        background-color: #ffeef0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+    .heart {
+        position: relative;
+        width: 200px;
+        height: 180px;
+        cursor: pointer;
+        transition: transform 0.5s ease;
+    }
+    .heart::before, .heart::after {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 160px;
+        background: red;
+        border-radius: 100px 100px 0 0;
+        top: 0;
+    }
+    .heart::before {
+        left: 100px;
+        transform: rotate(-45deg);
+        transform-origin: 0 100%;
+    }
+    .heart::after {
+        left: 0;
+        transform: rotate(45deg);
+        transform-origin: 100% 100%;
+    }
+    .message {
+        display: none;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        max-width: 300px;
+        text-align: center;
+        font-size: 16px;
+    }
+    .open .heart {
+        transform: scale(0);
+    }
+    .open .message {
+        display: block;
+        animation: fadeIn 0.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+</style>
+</head>
+<body>
+
+<div id="container">
+    <div class="heart"></div>
+    <div class="message">
+        Hi MARY!!! i miss you so much HEHEHE i hope you miss me too,<br>
+        i hope you're doing well ^^, miss ko na smile mo ;-;<br>
+        don't worry about me im still waiting for you okie<br>
+        focus on yourself i love you!!!^^
+    </div>
+</div>
+
+<script>
+    document.querySelector(".heart").addEventListener("click", function() {
+        document.getElementById("container").classList.add("open");
+    });
+</script>
+
+</body>
+</html>
